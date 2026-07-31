@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ujwalguragain.com.np/sitemap.xml
