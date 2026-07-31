@@ -14,6 +14,7 @@ from rest_framework.decorators import api_view
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from django.http import JsonResponse
 
 from .models import Achievement, Certificate, ContactMessage, Experience, Project, Resume, Service, SiteProfile, Skill
 from .serializers import (
@@ -196,4 +197,16 @@ class ContactMessageCreateView(generics.CreateAPIView):
     queryset = ContactMessage.objects.all()
     serializer_class = ContactMessageSerializer
     permission_classes = [AllowAny]
+
+def api_root(request):
+    return JsonResponse(
+        {
+            "name": "Ujwal Guragain Portfolio API",
+            "status": "healthy",
+            "version": "1.0.0",
+            "author": "Ujwal Guragain",
+            "documentation": "/api/",
+            "website": "https://ujwalguragain.com.np",
+        }
+    )
 
