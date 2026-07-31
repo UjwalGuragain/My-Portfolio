@@ -2,7 +2,17 @@ from pathlib import Path
 import os
 
 import dj_database_url
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
+}
+
+DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-portfolio-dev-key")
@@ -19,6 +29,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "core",
+    "cloudinary",
+    "cloudinary_storage",
 ]
 
 MIDDLEWARE = [
